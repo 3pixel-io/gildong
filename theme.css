@@ -1,0 +1,358 @@
+/* Apple HIG & Liquid Glass Design System (Light + Dark) */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.84);
+  --glass-header: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(209, 219, 232, 0.85);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --glass-shadow-hover: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  overflow-x: hidden;
+}
+
+/* Global Focus Ring for Keyboard & Visual Clarity */
+a:focus-visible,
+button:focus-visible {
+  outline: 2.5px solid #0064FF;
+  outline-offset: 2px;
+}
+
+/* Minimum 44pt x 44pt Touch Targets Across Interactive Controls */
+header nav a,
+#mobile-menu a,
+footer a,
+.theme-toggle-btn,
+#menu-toggle,
+.fav-btn,
+.filter-btn,
+#weather-refresh,
+#clear-all-btn,
+#reset-filter-btn,
+#random-pick-btn,
+#hero-random-btn,
+article a,
+.leaflet-popup-content a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-btn,
+#menu-toggle,
+.fav-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#mobile-menu a {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Preserve High-Resolution Vector / Image Ratios */
+img,
+svg {
+  flex-shrink: 0;
+}
+
+/* Light Mode Ambient Canvas + Liquid Glass Surfaces */
+html:not(.dark) body {
+  background-color: #EEF2F7 !important;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(0, 100, 255, 0.09) 0px, transparent 48%),
+    radial-gradient(at 88% 18%, rgba(56, 168, 248, 0.10) 0px, transparent 46%),
+    radial-gradient(at 50% 85%, rgba(0, 100, 255, 0.05) 0px, transparent 55%) !important;
+  background-attachment: fixed;
+  color: #111827 !important;
+}
+
+html:not(.dark) header {
+  background-color: var(--glass-header) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-color: rgba(209, 219, 232, 0.7) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.7), 0 6px 24px rgba(15, 23, 42, 0.05);
+}
+
+html:not(.dark) #mobile-menu {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-color: rgba(209, 219, 232, 0.75) !important;
+}
+
+html:not(.dark) footer {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border-color: var(--glass-border) !important;
+}
+
+html:not(.dark) .bg-white {
+  background-color: var(--glass-bg-elevated) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
+html:not(.dark) article.bg-white:hover,
+html:not(.dark) #weather-card:hover {
+  box-shadow: var(--glass-specular), var(--glass-shadow-hover) !important;
+}
+
+html:not(.dark) .border-\[\#E5E8EB\] {
+  border-color: var(--glass-border) !important;
+}
+
+html:not(.dark) .border-\[\#F2F4F6\] {
+  border-color: rgba(213, 222, 234, 0.85) !important;
+}
+
+html:not(.dark) .bg-\[\#F8F9FA\] {
+  background-color: rgba(244, 247, 251, 0.78) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html:not(.dark) .bg-\[\#F2F4F6\] {
+  background-color: rgba(235, 240, 247, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Clarity & Legibility Contrast & Type Floor (11pt+ readable text) */
+html:not(.dark) .text-\[\#191F28\] {
+  color: #0F172A !important;
+}
+
+html:not(.dark) .text-\[\#333D4B\] {
+  color: #1E293B !important;
+}
+
+html:not(.dark) .text-\[\#4E5968\] {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-\[\#8B95A1\] {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-ocean-600 {
+  color: #004EC4 !important;
+}
+
+html:not(.dark) .bg-ocean-50 {
+  background-color: rgba(0, 100, 255, 0.10) !important;
+}
+
+html:not(.dark) .bg-\[\#FFF2EB\] {
+  background-color: #FFF0E6 !important;
+  border: 1px solid #FFC9A8;
+}
+
+html:not(.dark) .text-\[\#FF5A00\] {
+  color: #BF3B00 !important;
+}
+
+/* Upgrade tiny text classes to Apple HIG 11pt+ readability */
+.text-\[11px\] {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+.text-\[12px\] {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+
+.text-\[13px\] {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+
+.text-\[14px\] {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+/* Leaflet Liquid Glass Popup */
+.leaflet-popup-content-wrapper {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 34px rgba(15, 23, 42, 0.16) !important;
+  border: 1px solid rgba(209, 219, 232, 0.85) !important;
+}
+
+/* Dark Mode Ambient Canvas + Liquid Glass Palette */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0A0D14 !important;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(0, 100, 255, 0.16) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(56, 168, 248, 0.12) 0px, transparent 48%),
+    radial-gradient(at 50% 85%, rgba(0, 100, 255, 0.08) 0px, transparent 55%) !important;
+  background-attachment: fixed;
+  color: #F8FAFC !important;
+}
+
+html.dark header {
+  background-color: rgba(18, 22, 32, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+html.dark footer {
+  background-color: rgba(18, 22, 32, 0.76) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+html.dark #mobile-menu {
+  background-color: rgba(18, 22, 32, 0.92) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .bg-white {
+  background-color: rgba(26, 31, 44, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .bg-\[\#F8F9FA\] {
+  background-color: rgba(19, 23, 34, 0.78) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.dark .bg-\[\#F2F4F6\] {
+  background-color: rgba(40, 47, 64, 0.78) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.dark .hover\:bg-\[\#F2F4F6\]:hover {
+  background-color: rgba(52, 60, 82, 0.88) !important;
+}
+
+html.dark .hover\:bg-\[\#E5E8EB\]:hover {
+  background-color: rgba(64, 74, 98, 0.92) !important;
+}
+
+html.dark .text-\[\#191F28\] {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-\[\#333D4B\] {
+  color: #E2E8F0 !important;
+}
+
+html.dark .text-\[\#4E5968\] {
+  color: #CBD5E1 !important;
+}
+
+html.dark .hover\:text-\[\#191F28\]:hover {
+  color: #FFFFFF !important;
+}
+
+html.dark .text-\[\#8B95A1\] {
+  color: #A3B0C2 !important;
+}
+
+html.dark .border-\[\#E5E8EB\],
+html.dark .border-\[\#F2F4F6\],
+html.dark .border-dashed {
+  border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+html.dark .bg-ocean-50 {
+  background-color: rgba(45, 130, 255, 0.22) !important;
+}
+
+html.dark .hover\:bg-ocean-100:hover {
+  background-color: rgba(45, 130, 255, 0.34) !important;
+}
+
+html.dark .border-ocean-100 {
+  border-color: rgba(125, 184, 255, 0.35) !important;
+}
+
+html.dark .text-ocean-600 {
+  color: #82BCFF !important;
+}
+
+html.dark .bg-\[\#FFF2EB\] {
+  background-color: rgba(255, 115, 36, 0.22) !important;
+  border: 1px solid rgba(255, 150, 90, 0.38);
+}
+
+html.dark .text-\[\#FF5A00\] {
+  color: #FFAC7D !important;
+}
+
+html.dark .bg-\[\#FFF0F0\] {
+  background-color: rgba(255, 85, 85, 0.24) !important;
+}
+
+html.dark .hover\:bg-\[\#FFF0F0\]:hover {
+  background-color: rgba(255, 85, 85, 0.32) !important;
+}
+
+/* Keep hero white text & primary ocean buttons crisp */
+html.dark .bg-ocean-500,
+html.dark .bg-gradient-to-br {
+  color: #FFFFFF !important;
+}
+
+html.dark .bg-gradient-to-br .bg-white {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  color: #004EC4 !important;
+}
+
+/* Leaflet map & popup dark mode Liquid Glass adjustments */
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.88) contrast(1.06);
+}
+
+html.dark .leaflet-popup-content-wrapper {
+  background-color: rgba(24, 29, 41, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 36px rgba(0, 0, 0, 0.5) !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .leaflet-popup-content h4 {
+  color: #F8FAFC !important;
+}
+
+html.dark .leaflet-popup-content p {
+  color: #CBD5E1 !important;
+}
+
+html.dark .leaflet-popup-tip {
+  background: rgba(24, 29, 41, 0.86) !important;
+}

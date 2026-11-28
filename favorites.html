@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 즐겨찾기 | 길동길잡이</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50: '#F0F7FF',
+              100: '#E0F0FE',
+              200: '#BAE0FD',
+              300: '#7DC4FC',
+              400: '#38A8F8',
+              500: '#0064FF',
+              600: '#0052D4',
+              700: '#0043B0',
+              800: '#00358C',
+              900: '#002566',
+              950: '#001740',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script>if (localStorage.getItem('gildong_theme_v1') === 'dark') document.documentElement.classList.add('dark');</script>
+  <style>
+    .fav-card-enter {
+      animation: cardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fav-card-enter {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-[#191F28] font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-ocean-100 selection:text-ocean-700">
+
+  <!-- 공통 상단 메뉴 -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-[#E5E8EB]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-ocean-500 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shadow-ocean-500/20">
+            길
+          </span>
+          <span class="text-[17px] font-bold text-[#191F28] tracking-tight">길동길잡이</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="주 메뉴">
+          <a href="index.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">홈</a>
+          <a href="food.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">맛집</a>
+          <a href="places.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">명소</a>
+          <a href="course.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">하루 코스</a>
+          <a href="favorites.html" aria-current="page" class="px-4 py-2 rounded-xl text-[15px] font-bold bg-ocean-50 text-ocean-600 inline-flex items-center gap-1.5">
+            내 즐겨찾기
+            <span class="fav-nav-count hidden px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-[#FFF0F0] text-[#FF4B4B] leading-none">0</span>
+          </a>
+          <button type="button" aria-label="다크 모드로 전환" aria-pressed="false"
+            class="theme-toggle-btn ml-1 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#F2F4F6] text-[#333D4B] hover:bg-[#E5E8EB] active:scale-95 transition-all">
+            <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+            <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </nav>
+
+        <div class="md:hidden flex items-center gap-1.5">
+          <button type="button" aria-label="다크 모드로 전환" aria-pressed="false"
+            class="theme-toggle-btn inline-flex items-center justify-center w-11 h-11 rounded-xl text-[#333D4B] hover:bg-[#F2F4F6] active:bg-[#E5E8EB] transition-colors">
+            <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+            <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+          <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl text-[#333D4B] hover:bg-[#F2F4F6] active:bg-[#E5E8EB] transition-colors">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-[#E5E8EB] bg-white px-5 py-3 space-y-1" aria-label="모바일 주 메뉴">
+      <a href="index.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">홈</a>
+      <a href="food.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">맛집</a>
+      <a href="places.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">명소</a>
+      <a href="course.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">하루 코스</a>
+      <a href="favorites.html" aria-current="page" class="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-bold bg-ocean-50 text-ocean-600">
+        <span>내 즐겨찾기</span>
+        <span class="fav-nav-count hidden px-2 py-0.5 text-[12px] font-extrabold rounded-full bg-[#FFF0F0] text-[#FF4B4B]">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- 헤더 타이틀 -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <span class="inline-block text-[13px] font-bold text-ocean-600 mb-2 tracking-tight">나만의 길동 리스트</span>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#191F28] mb-2">
+            내가 찜한 길동 장소예요
+          </h1>
+          <p class="text-[15px] sm:text-[16px] text-[#4E5968] leading-relaxed">
+            하트를 눌러 저장한 맛집과 명소를 한곳에 모았어요. 브라우저를 새로고침해도 그대로 남아있어요.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="saved-count" class="text-[14px] font-bold text-[#4E5968]">총 0곳 저장됨</span>
+          <button id="clear-all-btn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-white border border-[#E5E8EB] text-[13px] font-semibold text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] active:scale-95 transition-all">
+            전체 비우기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 저장된 장소 목록 -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+      <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+      <!-- 빈 상태 -->
+      <div id="favorites-empty" class="hidden rounded-3xl bg-white border border-[#E5E8EB] p-10 sm:p-14 text-center shadow-sm">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#FFF0F0] text-[#FF4B4B] flex items-center justify-center">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#191F28] mb-2 tracking-tight">아직 저장한 장소가 없어요</h2>
+        <p class="text-[14px] sm:text-[15px] text-[#4E5968] max-w-md mx-auto mb-7 leading-relaxed">
+          마음에 드는 맛집이나 명소 카드에서 하트 버튼을 누르면 이곳에 차곡차곡 저장돼요.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="food.html" class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-ocean-500 text-white text-[14px] font-bold hover:bg-ocean-600 active:scale-95 transition-all shadow-sm shadow-ocean-500/20">
+            맛집 3곳 둘러보기
+          </a>
+          <a href="places.html" class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-[#F2F4F6] text-[#191F28] text-[14px] font-bold hover:bg-[#E5E8EB] active:scale-95 transition-all">
+            명소 3곳 둘러보기
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-[#E5E8EB] py-10 mt-auto">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-[#8B95A1]">
+      <div>
+        <p class="font-bold text-[#333D4B] mb-1">길동길잡이</p>
+        <p>요청된 6곳 장소만 수록했어요. 확인되지 않은 정보는 '확인 필요'로 표기했습니다.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 font-medium text-[#4E5968]">
+        <a href="index.html" class="hover:text-ocean-600">홈</a>
+        <a href="food.html" class="hover:text-ocean-600">맛집</a>
+        <a href="places.html" class="hover:text-ocean-600">명소</a>
+        <a href="course.html" class="hover:text-ocean-600">하루 코스</a>
+        <a href="favorites.html" class="hover:text-ocean-600">내 즐겨찾기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="favorites.js"></script>
+  <script src="theme.js"></script>
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? '메뉴 열기' : '메뉴 닫기');
+    });
+
+    const favoritesGrid = document.getElementById('favorites-grid');
+    const favoritesEmpty = document.getElementById('favorites-empty');
+    const savedCount = document.getElementById('saved-count');
+    const clearAllBtn = document.getElementById('clear-all-btn');
+
+    function renderFavorites() {
+      const favIds = window.GildongFavorites.getFavorites();
+      const placesMap = window.GildongFavorites.PLACES_DATA;
+
+      savedCount.textContent = `총 ${favIds.length}곳 저장됨`;
+
+      if (favIds.length === 0) {
+        favoritesGrid.innerHTML = '';
+        favoritesGrid.classList.add('hidden');
+        favoritesEmpty.classList.remove('hidden');
+        clearAllBtn.classList.add('hidden');
+        return;
+      }
+
+      favoritesGrid.classList.remove('hidden');
+      favoritesEmpty.classList.add('hidden');
+      clearAllBtn.classList.remove('hidden');
+
+      favoritesGrid.innerHTML = favIds.map((id, idx) => {
+        const item = placesMap[id];
+        if (!item) return '';
+        return `
+          <article class="fav-card-enter bg-white rounded-3xl border border-[#E5E8EB] p-7 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" style="animation-delay: ${idx * 50}ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">${item.type} · ${item.badge}</span>
+                </div>
+                <button type="button" data-place-id="${item.id}" aria-label="즐겨찾기 해제" aria-pressed="true"
+                  class="fav-btn w-11 h-11 rounded-full bg-[#FFF0F0] text-[#FF4B4B] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                </button>
+              </div>
+              <span class="text-[12px] text-[#8B95A1] block mb-1">${item.area}</span>
+              <h3 class="text-2xl font-extrabold text-[#191F28] mb-2 tracking-tight">${item.name}</h3>
+              <p class="text-[14px] text-[#4E5968] leading-relaxed mb-5">${item.desc}</p>
+              <div class="text-[13px] text-[#333D4B] bg-[#F8F9FA] rounded-xl px-3.5 py-2.5">
+                <span class="text-[11px] font-bold text-[#8B95A1] block mb-0.5">위치</span>
+                ${item.address}
+              </div>
+              <div class="mt-3 rounded-xl ${item.localTip ? 'bg-ocean-50 border border-ocean-100' : 'bg-[#F8F9FA] border border-[#E5E8EB]'} px-3.5 py-2.5">
+                <span class="text-[11px] font-extrabold ${item.localTip ? 'text-ocean-600' : 'text-[#8B95A1]'} block mb-0.5">💡 현지인 팁</span>
+                <p class="text-[12px] ${item.localTip ? 'font-semibold text-[#191F28]' : 'text-[#8B95A1]'}">${item.localTip || '아직 등록된 팁이 없어요 (추가 예정)'}</p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#F2F4F6] flex items-center gap-2">
+              <a href="${item.detailUrl}" class="flex-1 inline-flex items-center justify-center py-2.5 rounded-xl bg-[#F2F4F6] text-[#333D4B] font-bold text-[13px] hover:bg-[#E5E8EB] transition-all">
+                상세 보기
+              </a>
+              <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center py-2.5 rounded-xl bg-ocean-50 text-ocean-600 font-bold text-[13px] hover:bg-ocean-100 transition-all">
+                지도 주소 ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      window.GildongFavorites.bindHeartButtons(favoritesGrid);
+    }
+
+    clearAllBtn.addEventListener('click', () => {
+      window.GildongFavorites.clearFavorites();
+      renderFavorites();
+    });
+
+    window.addEventListener('gildong:favorites-changed', renderFavorites);
+    document.addEventListener('DOMContentLoaded', renderFavorites);
+  </script>
+</body>
+</html>

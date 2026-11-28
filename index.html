@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>길동이 처음이라면 | 길동길잡이</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50: '#F0F7FF',
+              100: '#E0F0FE',
+              200: '#BAE0FD',
+              300: '#7DC4FC',
+              400: '#38A8F8',
+              500: '#0064FF',
+              600: '#0052D4',
+              700: '#0043B0',
+              800: '#00358C',
+              900: '#002566',
+              950: '#001740',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script>if (localStorage.getItem('gildong_theme_v1') === 'dark') document.documentElement.classList.add('dark');</script>
+  <style>
+    .fade-card {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .flip-scene {
+      perspective: 1100px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 296px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-card,
+      .flip-card-inner {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-[#191F28] font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-ocean-100 selection:text-ocean-700">
+
+  <!-- 공통 상단 메뉴 -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-[#E5E8EB]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- 로고 -->
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-ocean-500 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shadow-ocean-500/20">
+            길
+          </span>
+          <span class="text-[17px] font-bold text-[#191F28] tracking-tight">길동길잡이</span>
+        </a>
+
+        <!-- 데스크톱 메뉴 -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="주 메뉴">
+          <a href="index.html" aria-current="page" class="px-4 py-2 rounded-xl text-[15px] font-bold bg-ocean-50 text-ocean-600">홈</a>
+          <a href="food.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">맛집</a>
+          <a href="places.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">명소</a>
+          <a href="course.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">하루 코스</a>
+          <a href="favorites.html" class="px-4 py-2 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors inline-flex items-center gap-1.5">
+            내 즐겨찾기
+            <span class="fav-nav-count hidden px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-[#FFF0F0] text-[#FF4B4B] leading-none">0</span>
+          </a>
+          <button type="button" aria-label="다크 모드로 전환" aria-pressed="false"
+            class="theme-toggle-btn ml-1 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#F2F4F6] text-[#333D4B] hover:bg-[#E5E8EB] active:scale-95 transition-all">
+            <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+            <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </nav>
+
+        <!-- 모바일 우측 컨트롤 -->
+        <div class="md:hidden flex items-center gap-1.5">
+          <button type="button" aria-label="다크 모드로 전환" aria-pressed="false"
+            class="theme-toggle-btn inline-flex items-center justify-center w-11 h-11 rounded-xl text-[#333D4B] hover:bg-[#F2F4F6] active:bg-[#E5E8EB] transition-colors">
+            <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+            <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+          <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl text-[#333D4B] hover:bg-[#F2F4F6] active:bg-[#E5E8EB] transition-colors">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-[#E5E8EB] bg-white px-5 py-3 space-y-1" aria-label="모바일 주 메뉴">
+      <a href="index.html" aria-current="page" class="block px-4 py-3 rounded-xl text-[15px] font-bold bg-ocean-50 text-ocean-600">홈</a>
+      <a href="food.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">맛집</a>
+      <a href="places.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">명소</a>
+      <a href="course.html" class="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">하루 코스</a>
+      <a href="favorites.html" class="flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium text-[#4E5968] hover:bg-[#F2F4F6]">
+        <span>내 즐겨찾기</span>
+        <span class="fav-nav-count hidden px-2 py-0.5 text-[12px] font-extrabold rounded-full bg-[#FFF0F0] text-[#FF4B4B]">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- 히어로 섹션 (토스 스타일: 심플, 볼드, 시원한 오션 블루 액센트) -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20">
+      <div class="fade-card bg-gradient-to-br from-ocean-500 via-ocean-600 to-ocean-700 rounded-3xl p-7 sm:p-12 text-white shadow-xl shadow-ocean-500/15 relative overflow-hidden">
+        <div class="max-w-2xl relative z-10">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-[13px] font-semibold mb-4 backdrop-blur-sm">
+            처음 만나는 길동
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.2] mb-4 text-white">
+            길동이 처음이어도<br />
+            헤매지 않게 모았어요
+          </h1>
+          <p class="text-white/95 text-[16px] sm:text-[18px] leading-relaxed mb-8">
+            5호선 길동역 중심으로 딱 필요한 맛집 3곳, 함께 가보기 좋은 명소 3곳만 정리했어요. 없는 장소는 넣지 않고 모르는 건 확인 필요로 정직하게 알려드려요.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button id="hero-random-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-2xl bg-white text-ocean-600 font-bold text-[15px] shadow-sm hover:bg-ocean-50 active:scale-[0.98] transition-all min-h-[48px]">
+              <span>🎲</span>
+              <span>오늘 어디 가지?</span>
+            </button>
+            <a href="course.html" class="inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-white/15 text-white font-semibold text-[15px] hover:bg-white/25 active:scale-[0.98] transition-all min-h-[48px]">
+              하루 일정 바로보기
+            </a>
+            <a href="food.html" class="inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-white/15 text-white font-semibold text-[15px] hover:bg-white/25 active:scale-[0.98] transition-all min-h-[48px]">
+              맛집 3곳 보기
+            </a>
+            <a href="places.html" class="inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-white/15 text-white font-semibold text-[15px] hover:bg-white/25 active:scale-[0.98] transition-all min-h-[48px]">
+              명소 3곳 보기
+            </a>
+          </div>
+        </div>
+
+        <!-- 배경 데코 -->
+        <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      </div>
+    </section>
+
+    <!-- 강동구 길동 현재 날씨 & 맞춤 장소 추천 (Open-Meteo API) -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16" aria-label="길동 현재 날씨와 맞춤 장소 추천">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 현재 날씨 카드 -->
+        <div id="weather-card" class="fade-card lg:col-span-5 bg-white rounded-3xl border border-[#E5E8EB] p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">강동구 길동 실시간 날씨</span>
+              <button id="weather-refresh" type="button" aria-label="날씨 새로고침"
+                class="text-[12px] font-semibold text-[#8B95A1] hover:text-ocean-600 transition-colors inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                새로고침
+              </button>
+            </div>
+
+            <div id="weather-body" class="py-2">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#F2F4F6] animate-pulse"></div>
+                <div class="space-y-2 flex-1">
+                  <div class="h-7 w-24 rounded-lg bg-[#F2F4F6] animate-pulse"></div>
+                  <div class="h-4 w-36 rounded-lg bg-[#F2F4F6] animate-pulse"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="weather-meta" class="mt-5 pt-4 border-t border-[#F2F4F6] flex items-center justify-between text-[12px] text-[#8B95A1]">
+            <span>Open-Meteo 기준</span>
+            <span id="weather-updated">불러오는 중...</span>
+          </div>
+        </div>
+
+        <!-- 날씨 맞춤 장소 추천 카드 -->
+        <div class="fade-card lg:col-span-7 bg-white rounded-3xl border border-[#E5E8EB] p-6 sm:p-7 shadow-sm flex flex-col justify-between" style="transition-delay: 80ms;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="weather-rec-badge" class="px-2.5 py-1 rounded-lg bg-[#F2F4F6] text-[#4E5968] text-[12px] font-bold">오늘의 추천</span>
+              <span class="text-[12px] text-[#8B95A1]">날씨 기반 자동 추천</span>
+            </div>
+            <h2 id="weather-rec-title" class="text-[20px] sm:text-[22px] font-extrabold text-[#191F28] tracking-tight mb-1.5">
+              날씨에 맞는 장소를 찾고 있어요
+            </h2>
+            <p id="weather-rec-desc" class="text-[14px] text-[#4E5968] leading-relaxed mb-5">
+              잠시만 기다려 주세요. 강동구 길동 날씨를 확인한 뒤 실내·야외 장소를 골라드릴게요.
+            </p>
+          </div>
+
+          <div id="weather-rec-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="h-28 rounded-2xl bg-[#F2F4F6] animate-pulse"></div>
+            <div class="h-28 rounded-2xl bg-[#F2F4F6] animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오늘 어디 가지? 랜덤 뽑기 섹션 -->
+    <section id="random-picker-section" class="max-w-5xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16 scroll-mt-24" aria-label="오늘 어디 가지 랜덤 추천">
+      <div class="fade-card bg-white rounded-3xl border border-[#E5E8EB] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block text-[13px] font-bold text-ocean-600 mb-1 tracking-tight">고민될 땐 바로 뽑기</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#191F28] tracking-tight">오늘 어디 가지?</h2>
+            <p class="text-[14px] text-[#4E5968] mt-1">버튼을 누르면 길동 맛집 1곳과 명소 1곳을 랜덤으로 골라드려요.</p>
+          </div>
+          <button id="random-pick-btn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-ocean-500 text-white font-bold text-[15px] shadow-sm shadow-ocean-500/25 hover:bg-ocean-600 active:scale-95 transition-all shrink-0 min-h-[48px]">
+            <span>🎲</span>
+            <span id="random-pick-label">오늘 어디 가지?</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 랜덤 맛집 플립 카드 -->
+          <div class="flip-scene">
+            <div id="flip-food" class="flip-card-inner">
+              <!-- 앞면 -->
+              <div class="flip-card-face rounded-2xl bg-[#F8F9FA] border border-dashed border-[#D1D6DB] p-6 flex flex-col items-center justify-center text-center">
+                <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center text-2xl mb-3">
+                  🍽️
+                </div>
+                <span class="text-[12px] font-bold text-ocean-600 mb-1">오늘의 맛집</span>
+                <p class="text-[16px] font-bold text-[#191F28]">어디서 먹을까?</p>
+                <p class="text-[13px] text-[#8B95A1] mt-1">버튼을 누르면 카드가 뒤집혀요</p>
+              </div>
+              <!-- 뒷면 -->
+              <div id="flip-food-back" class="flip-card-face flip-card-back rounded-2xl bg-white border border-[#E5E8EB] shadow-sm p-6 flex flex-col justify-between">
+              </div>
+            </div>
+          </div>
+
+          <!-- 랜덤 명소 플립 카드 -->
+          <div class="flip-scene">
+            <div id="flip-place" class="flip-card-inner">
+              <!-- 앞면 -->
+              <div class="flip-card-face rounded-2xl bg-[#F8F9FA] border border-dashed border-[#D1D6DB] p-6 flex flex-col items-center justify-center text-center">
+                <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center text-2xl mb-3">
+                  📍
+                </div>
+                <span class="text-[12px] font-bold text-ocean-600 mb-1">오늘의 명소</span>
+                <p class="text-[16px] font-bold text-[#191F28]">어디를 가볼까?</p>
+                <p class="text-[13px] text-[#8B95A1] mt-1">버튼을 누르면 카드가 뒤집혀요</p>
+              </div>
+              <!-- 뒷면 -->
+              <div id="flip-place-back" class="flip-card-face flip-card-back rounded-2xl bg-white border border-[#E5E8EB] shadow-sm p-6 flex flex-col justify-between">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 길동 특징 요약 (토스 피드 카드 스타일) -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="fade-card bg-white rounded-2xl p-6 border border-[#E5E8EB] shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center font-bold text-lg mb-4">
+            🚇
+          </div>
+          <h2 class="text-[18px] font-bold text-[#191F28] mb-1.5">5호선 길동역 도보권</h2>
+          <p class="text-[14px] text-[#4E5968] leading-relaxed">
+            식당과 시장이 역 근처에 모여 있어 지하철에서 내려 가볍게 걸어 다닐 수 있어요.
+          </p>
+        </div>
+
+        <div class="fade-card bg-white rounded-2xl p-6 border border-[#E5E8EB] shadow-sm" style="transition-delay: 80ms;">
+          <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center font-bold text-lg mb-4">
+            🍲
+          </div>
+          <h2 class="text-[18px] font-bold text-[#191F28] mb-1.5">든든한 동네 밥집</h2>
+          <p class="text-[14px] text-[#4E5968] leading-relaxed">
+            아침 일찍부터 밤늦게까지 부담 없이 한 그릇 비울 수 있는 정겨운 가게들이 있어요.
+          </p>
+        </div>
+
+        <div class="fade-card bg-white rounded-2xl p-6 border border-[#E5E8EB] shadow-sm" style="transition-delay: 160ms;">
+          <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center font-bold text-lg mb-4">
+            🛍️
+          </div>
+          <h2 class="text-[18px] font-bold text-[#191F28] mb-1.5">천호·잠실로 쉬운 이동</h2>
+          <p class="text-[14px] text-[#4E5968] leading-relaxed">
+            지하철 1~2정거장이면 천호 문구거리, 환승하면 잠실 롯데월드타워까지 20분 안에 가요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 맛집 카드 섹션 -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-14 sm:pb-20">
+      <div class="flex items-end justify-between mb-5">
+        <div>
+          <span class="text-[13px] font-bold text-ocean-600 tracking-tight block mb-1">길동의 맛</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#191F28] tracking-tight">꼭 들러볼 맛집 3곳</h2>
+        </div>
+        <a href="food.html" class="text-[14px] font-bold text-ocean-600 hover:text-ocean-700 inline-flex items-center gap-1">
+          더보기
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 1. 대관령생고기 -->
+        <article class="fade-card bg-white rounded-2xl border border-[#E5E8EB] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">생고기 · 구이</span>
+                <span class="text-[12px] text-[#8B95A1]">길동 먹자골목</span>
+              </div>
+              <button type="button" data-place-id="daegwallyeong" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-[#191F28] mb-2 tracking-tight">대관령생고기</h3>
+            <p class="text-[14px] text-[#4E5968] leading-relaxed mb-4">
+              불판에 김치와 함께 구워 먹는 김치오겹살과 돼지갈비로 든든하게 채우는 저녁 메뉴예요.
+            </p>
+            <div class="rounded-xl bg-ocean-50 border border-ocean-100 px-3 py-2 mb-4">
+              <span class="text-[11px] font-extrabold text-ocean-600 block">💡 현지인 팁</span>
+              <p class="text-[12px] font-semibold text-[#191F28]">히든 메뉴 총각김치가 맛있음</p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[#F2F4F6] text-[13px] flex items-center justify-between">
+            <span class="text-[#8B95A1] truncate max-w-[130px]">양재대로111길 15</span>
+            <a href="https://place.map.kakao.com/16648785" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline inline-flex items-center gap-0.5">
+              지도 보기 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. 장터순대국 -->
+        <article class="fade-card bg-white rounded-2xl border border-[#E5E8EB] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between" style="transition-delay: 80ms;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">순대국 · 국밥</span>
+                <span class="text-[12px] text-[#8B95A1]">길동역 1번 출구</span>
+              </div>
+              <button type="button" data-place-id="jangteo" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-[#191F28] mb-2 tracking-tight">장터순대국</h3>
+            <p class="text-[14px] text-[#4E5968] leading-relaxed mb-4">
+              진하고 뽀얀 사골 육수에 고기가 듬뿍 들어가 첫 방문에도 실패 없는 푸짐한 노포 순대국이에요.
+            </p>
+            <div class="rounded-xl bg-[#F8F9FA] border border-[#E5E8EB] px-3 py-2 mb-4">
+              <span class="text-[11px] font-extrabold text-[#8B95A1] block">💡 현지인 팁</span>
+              <p class="text-[12px] text-[#8B95A1]">아직 등록된 팁이 없어요 (추가 예정)</p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[#F2F4F6] text-[13px] flex items-center justify-between">
+            <span class="text-[#8B95A1] truncate max-w-[130px]">양재대로 1453</span>
+            <a href="https://place.map.kakao.com/16819010" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline inline-flex items-center gap-0.5">
+              지도 보기 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. 길동우동 -->
+        <article class="fade-card bg-white rounded-2xl border border-[#E5E8EB] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between" style="transition-delay: 160ms;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">우동 · 분식</span>
+                <span class="text-[12px] text-[#8B95A1]">길동사거리</span>
+              </div>
+              <button type="button" data-place-id="gildongudong" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-[#191F28] mb-2 tracking-tight">길동우동</h3>
+            <p class="text-[14px] text-[#4E5968] leading-relaxed mb-4">
+              따뜻하고 쫄깃한 면발의 우동부터 김밥, 돈까스까지 언제 찾아도 편하게 먹을 수 있는 본점이에요.
+            </p>
+            <div class="rounded-xl bg-[#F8F9FA] border border-[#E5E8EB] px-3 py-2 mb-4">
+              <span class="text-[11px] font-extrabold text-[#8B95A1] block">💡 현지인 팁</span>
+              <p class="text-[12px] text-[#8B95A1]">아직 등록된 팁이 없어요 (추가 예정)</p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[#F2F4F6] text-[13px] flex items-center justify-between">
+            <span class="text-[#8B95A1] truncate max-w-[130px]">천호대로 1135</span>
+            <a href="https://place.map.kakao.com/19660895" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline inline-flex items-center gap-0.5">
+              지도 보기 ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 명소 카드 섹션 -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-14 sm:pb-20">
+      <div class="flex items-end justify-between mb-5">
+        <div>
+          <span class="text-[13px] font-bold text-ocean-600 tracking-tight block mb-1">길동 둘러보기</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#191F28] tracking-tight">가볍게 걷기 좋은 명소 3곳</h2>
+        </div>
+        <a href="places.html" class="text-[14px] font-bold text-ocean-600 hover:text-ocean-700 inline-flex items-center gap-1">
+          더보기
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 1. 복조리시장 -->
+        <article class="fade-card bg-white rounded-2xl border border-[#E5E8EB] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">전통시장</span>
+                <span class="text-[12px] text-[#8B95A1]">길동역 도보 4분</span>
+              </div>
+              <button type="button" data-place-id="bokjori" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-[#191F28] mb-2 tracking-tight">복조리시장</h3>
+            <p class="text-[14px] text-[#4E5968] leading-relaxed mb-4">
+              아케이드 지붕이 있어 비 오는 날도 쾌적해요. 도넛, 꽈배기 같은 시장 간식 냄새를 맡으며 걷기 좋아요.
+            </p>
+            <div class="rounded-xl bg-[#F8F9FA] border border-[#E5E8EB] px-3 py-2 mb-4">
+              <span class="text-[11px] font-extrabold text-[#8B95A1] block">💡 현지인 팁</span>
+              <p class="text-[12px] text-[#8B95A1]">아직 등록된 팁이 없어요 (추가 예정)</p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[#F2F4F6] text-[13px] flex items-center justify-between">
+            <span class="text-[#8B95A1] truncate max-w-[130px]">천호대로187길 62</span>
+            <a href="https://place.map.kakao.com/26892635" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline inline-flex items-center gap-0.5">
+              지도 보기 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. 롯데월드타워 -->
+        <article class="fade-card bg-white rounded-2xl border border-[#E5E8EB] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between" style="transition-delay: 80ms;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">랜드마크</span>
+                <span class="text-[12px] text-[#8B95A1]">지하철 약 15분</span>
+              </div>
+              <button type="button" data-place-id="lottetower" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-[#191F28] mb-2 tracking-tight">롯데월드타워</h3>
+            <p class="text-[14px] text-[#4E5968] leading-relaxed mb-4">
+              길동에서 5호선 타다 천호역에서 8호선으로 갈아타면 바로 잠실역이에요. 서울 전경을 보며 산책해요.
+            </p>
+            <div class="rounded-xl bg-[#F8F9FA] border border-[#E5E8EB] px-3 py-2 mb-4">
+              <span class="text-[11px] font-extrabold text-[#8B95A1] block">💡 현지인 팁</span>
+              <p class="text-[12px] text-[#8B95A1]">아직 등록된 팁이 없어요 (추가 예정)</p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[#F2F4F6] text-[13px] flex items-center justify-between">
+            <span class="text-[#8B95A1] truncate max-w-[130px]">올림픽로 300</span>
+            <a href="https://place.map.kakao.com/23444676" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline inline-flex items-center gap-0.5">
+              지도 보기 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. 천호문구완구거리 -->
+        <article class="fade-card bg-white rounded-2xl border border-[#E5E8EB] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between" style="transition-delay: 160ms;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">특화거리</span>
+                <span class="text-[12px] text-[#8B95A1]">천호역 1·2번 출구</span>
+              </div>
+              <button type="button" data-place-id="cheonho" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-[#191F28] mb-2 tracking-tight">천호문구완구거리</h3>
+            <p class="text-[14px] text-[#4E5968] leading-relaxed mb-4">
+              길동역에서 한 정거장만 가면 학용품과 귀여운 완구, 옛 문방구 감성을 만날 수 있는 이색 골목이에요.
+            </p>
+            <div class="rounded-xl bg-[#F8F9FA] border border-[#E5E8EB] px-3 py-2 mb-4">
+              <span class="text-[11px] font-extrabold text-[#8B95A1] block">💡 현지인 팁</span>
+              <p class="text-[12px] text-[#8B95A1]">아직 등록된 팁이 없어요 (추가 예정)</p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[#F2F4F6] text-[13px] flex items-center justify-between">
+            <span class="text-[#8B95A1] truncate max-w-[130px]">천호대로151길 일대</span>
+            <a href="https://place.map.kakao.com/10852601" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline inline-flex items-center gap-0.5">
+              지도 보기 ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 하루 코스 유도 CTA 카드 -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+      <div class="fade-card bg-white border border-[#E5E8EB] rounded-3xl p-7 sm:p-10 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-[13px] font-bold text-ocean-600 block mb-1">하루 일정 추천</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#191F28] mb-2">고민 없이 그대로 따라가 보세요</h2>
+          <p class="text-[15px] text-[#4E5968] leading-relaxed">
+            길동우동 아침부터 복조리시장, 장터순대국, 천호문구완구거리, 롯데월드타워, 대관령생고기까지 동선 순서대로 짰어요.
+          </p>
+        </div>
+        <a href="course.html" class="inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-ocean-500 text-white font-bold text-[15px] hover:bg-ocean-600 active:scale-[0.98] transition-all shrink-0 min-h-[50px] shadow-sm shadow-ocean-500/25">
+          하루 일정 보러가기 →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-[#E5E8EB] py-10 mt-auto">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-[#8B95A1]">
+      <div>
+        <p class="font-bold text-[#333D4B] mb-1">길동길잡이</p>
+        <p>요청된 6곳 장소만 수록했어요. 확인되지 않은 정보는 '확인 필요'로 표기했습니다.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 font-medium text-[#4E5968]">
+        <a href="index.html" class="hover:text-ocean-600">홈</a>
+        <a href="food.html" class="hover:text-ocean-600">맛집</a>
+        <a href="places.html" class="hover:text-ocean-600">명소</a>
+        <a href="course.html" class="hover:text-ocean-600">하루 코스</a>
+        <a href="favorites.html" class="hover:text-ocean-600">내 즐겨찾기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="favorites.js"></script>
+  <script src="theme.js"></script>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? '메뉴 열기' : '메뉴 닫기');
+    });
+
+    const fadeCards = document.querySelectorAll('.fade-card');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+      fadeCards.forEach((card) => observer.observe(card));
+    } else {
+      fadeCards.forEach((card) => card.classList.add('is-visible'));
+    }
+
+    // Open-Meteo API로 강동구 길동 현재 날씨 & 실내/야외 장소 추천
+    (function initWeatherRecommendation() {
+      const WEATHER_URL =
+        'https://api.open-meteo.com/v1/forecast?latitude=37.5375&longitude=127.1437&current=temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m&timezone=Asia%2FSeoul';
+
+      const weatherBody = document.getElementById('weather-body');
+      const weatherUpdated = document.getElementById('weather-updated');
+      const weatherRefresh = document.getElementById('weather-refresh');
+      const recBadge = document.getElementById('weather-rec-badge');
+      const recTitle = document.getElementById('weather-rec-title');
+      const recDesc = document.getElementById('weather-rec-desc');
+      const recCards = document.getElementById('weather-rec-cards');
+
+      function describeWeather(code) {
+        if (code === 0) return { label: '맑음', emoji: '☀️', rainy: false };
+        if (code === 1 || code === 2) return { label: '대체로 맑음', emoji: '🌤️', rainy: false };
+        if (code === 3) return { label: '흐림', emoji: '☁️', rainy: false };
+        if (code === 45 || code === 48) return { label: '안개', emoji: '🌫️', rainy: false };
+        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { label: '비', emoji: '🌧️', rainy: true };
+        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { label: '눈', emoji: '❄️', rainy: true };
+        if (code >= 95) return { label: '천둥·비', emoji: '⛈️', rainy: true };
+        return { label: '구름 조금', emoji: '⛅', rainy: false };
+      }
+
+      const INDOOR_RECS = [
+        {
+          id: 'lottetower',
+          tag: '실내 추천',
+          reason: '잠실역과 지하로 바로 연결되어 비를 맞지 않고 전망대와 쇼핑몰을 즐길 수 있어요.'
+        },
+        {
+          id: 'bokjori',
+          tag: '아케이드 실내',
+          reason: '시장 전체에 아케이드 지붕이 설치되어 있어 비 오는 날에도 우산 없이 쾌적해요.'
+        }
+      ];
+
+      const OUTDOOR_RECS = [
+        {
+          id: 'cheonho',
+          tag: '야외 산책 추천',
+          reason: '맑은 날 가볍게 걸으며 학용품·장난감 골목을 구경하기 좋아요.'
+        },
+        {
+          id: 'bokjori',
+          tag: '동네 나들이 추천',
+          reason: '활기찬 시장 분위기를 느끼며 꽈배기·도넛 같은 간식을 즐기며 걷기 좋아요.'
+        }
+      ];
+
+      function renderRecommendations(isRainy) {
+        const list = isRainy ? INDOOR_RECS : OUTDOOR_RECS;
+        const placesMap = window.GildongFavorites ? window.GildongFavorites.PLACES_DATA : {};
+
+        if (isRainy) {
+          recBadge.textContent = '비 오는 날 · 실내 추천';
+          recBadge.className = 'px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold';
+          recTitle.textContent = '비가 오니 쾌적한 실내 장소를 추천해요';
+          recDesc.textContent = '우산 없이 이동하거나 지붕이 있어 비 걱정 없이 둘러보기 좋은 곳을 골랐어요.';
+        } else {
+          recBadge.textContent = '맑은 날 · 야외 추천';
+          recBadge.className = 'px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold';
+          recTitle.textContent = '날씨가 좋으니 가볍게 걷기 좋은 곳을 추천해요';
+          recDesc.textContent = '길동과 가까운 골목과 시장을 천천히 걸으며 동네 분위기를 즐겨보세요.';
+        }
+
+        recCards.innerHTML = list.map((rec) => {
+          const place = placesMap[rec.id];
+          if (!place) return '';
+          return `
+            <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E8EB] p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold text-ocean-600 bg-ocean-50 px-2 py-0.5 rounded-md">${rec.tag}</span>
+                  <button type="button" data-place-id="${place.id}" aria-label="즐겨찾기 추가" aria-pressed="false"
+                    class="fav-btn w-11 h-11 rounded-full bg-white text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                  </button>
+                </div>
+                <h3 class="text-[16px] font-extrabold text-[#191F28] mb-1">${place.name}</h3>
+                <p class="text-[12px] text-[#4E5968] leading-relaxed">${rec.reason}</p>
+              </div>
+              <div class="flex items-center justify-between text-[12px] pt-2 border-t border-[#E5E8EB]">
+                <a href="${place.detailUrl}" class="font-semibold text-[#4E5968] hover:text-[#191F28]">자세히 보기</a>
+                <a href="${place.mapUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline">지도 주소 ↗</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (window.GildongFavorites) {
+          window.GildongFavorites.bindHeartButtons(recCards);
+        }
+      }
+
+      async function loadWeather() {
+        weatherUpdated.textContent = '업데이트 중...';
+        try {
+          const res = await fetch(WEATHER_URL);
+          if (!res.ok) throw new Error('Weather API error');
+          const data = await res.json();
+          const cur = data.current;
+          const info = describeWeather(cur.weather_code);
+          const isRainy = info.rainy || (cur.rain > 0) || (cur.precipitation > 0);
+          const temp = Math.round(cur.temperature_2m * 10) / 10;
+
+          weatherBody.innerHTML = `
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-ocean-50 flex items-center justify-center text-3xl shrink-0" aria-hidden="true">
+                ${info.emoji}
+              </div>
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-[#191F28] tracking-tight">${temp}°C</span>
+                  <span class="text-[15px] font-bold text-[#4E5968]">${info.label}</span>
+                </div>
+                <p class="text-[13px] text-[#8B95A1] mt-0.5">서울 강동구 길동 현재 기온</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-[#F8F9FA] py-2.5 px-2">
+                <span class="block text-[11px] text-[#8B95A1] mb-0.5">강수량</span>
+                <span class="text-[13px] font-bold text-[#191F28]">${cur.precipitation} mm</span>
+              </div>
+              <div class="rounded-xl bg-[#F8F9FA] py-2.5 px-2">
+                <span class="block text-[11px] text-[#8B95A1] mb-0.5">습도</span>
+                <span class="text-[13px] font-bold text-[#191F28]">${cur.relative_humidity_2m}%</span>
+              </div>
+              <div class="rounded-xl bg-[#F8F9FA] py-2.5 px-2">
+                <span class="block text-[11px] text-[#8B95A1] mb-0.5">풍속</span>
+                <span class="text-[13px] font-bold text-[#191F28]">${cur.wind_speed_10m} km/h</span>
+              </div>
+            </div>
+          `;
+
+          const now = new Date();
+          weatherUpdated.textContent = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} 기준`;
+          renderRecommendations(isRainy);
+        } catch (err) {
+          weatherBody.innerHTML = `
+            <p class="text-[14px] text-[#4E5968] leading-relaxed">
+              현재 날씨 정보를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침을 눌러주세요.
+            </p>
+          `;
+          weatherUpdated.textContent = '연결 확인 필요';
+          renderRecommendations(false);
+        }
+      }
+
+      if (weatherRefresh) {
+        weatherRefresh.addEventListener('click', loadWeather);
+      }
+      document.addEventListener('DOMContentLoaded', loadWeather);
+    })();
+
+    // "오늘 어디 가지?" 랜덤 뽑기 & 카드 뒤집기
+    (function initRandomPicker() {
+      const FOOD_IDS = ['daegwallyeong', 'jangteo', 'gildongudong'];
+      const PLACE_IDS = ['bokjori', 'lottetower', 'cheonho'];
+
+      const pickBtn = document.getElementById('random-pick-btn');
+      const pickLabel = document.getElementById('random-pick-label');
+      const heroBtn = document.getElementById('hero-random-btn');
+      const pickerSection = document.getElementById('random-picker-section');
+      const flipFood = document.getElementById('flip-food');
+      const flipPlace = document.getElementById('flip-place');
+      const flipFoodBack = document.getElementById('flip-food-back');
+      const flipPlaceBack = document.getElementById('flip-place-back');
+
+      let lastFoodId = null;
+      let lastPlaceId = null;
+      let flipTimer = null;
+
+      function pickRandomId(pool, lastId) {
+        const candidates = pool.length > 1 ? pool.filter((id) => id !== lastId) : pool;
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      function renderBackCard(container, place, tagLabel) {
+        if (!place) return;
+        container.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-600 text-[12px] font-bold">${tagLabel}</span>
+                <span class="text-[12px] text-[#8B95A1]">${place.area}</span>
+              </div>
+              <button type="button" data-place-id="${place.id}" aria-label="즐겨찾기 추가" aria-pressed="false"
+                class="fav-btn w-11 h-11 rounded-full bg-[#F2F4F6] text-[#8B95A1] hover:text-[#FF4B4B] hover:bg-[#FFF0F0] inline-flex items-center justify-center transition-all active:scale-90 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+            </div>
+            <h3 class="text-[21px] font-extrabold text-[#191F28] mb-1.5 tracking-tight">${place.name}</h3>
+            <p class="text-[13px] text-[#4E5968] leading-relaxed">${place.desc}</p>
+          </div>
+          <div class="pt-3 mt-4 border-t border-[#F2F4F6] flex items-center justify-between text-[13px]">
+            <a href="${place.detailUrl}" class="font-semibold text-[#4E5968] hover:text-[#191F28]">자세히 보기</a>
+            <a href="${place.mapUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-ocean-600 hover:underline">
+              지도 주소 ↗
+            </a>
+          </div>
+        `;
+        if (window.GildongFavorites) {
+          window.GildongFavorites.bindHeartButtons(container);
+        }
+      }
+
+      function triggerPick() {
+        const placesMap = window.GildongFavorites ? window.GildongFavorites.PLACES_DATA : {};
+        const nextFoodId = pickRandomId(FOOD_IDS, lastFoodId);
+        const nextPlaceId = pickRandomId(PLACE_IDS, lastPlaceId);
+        lastFoodId = nextFoodId;
+        lastPlaceId = nextPlaceId;
+
+        if (flipTimer) clearTimeout(flipTimer);
+
+        const alreadyFlipped = flipFood.classList.contains('is-flipped');
+        if (alreadyFlipped) {
+          flipFood.classList.remove('is-flipped');
+          flipPlace.classList.remove('is-flipped');
+        }
+
+        flipTimer = setTimeout(() => {
+          renderBackCard(flipFoodBack, placesMap[nextFoodId], '오늘의 맛집');
+          renderBackCard(flipPlaceBack, placesMap[nextPlaceId], '오늘의 명소');
+          flipFood.classList.add('is-flipped');
+          setTimeout(() => {
+            flipPlace.classList.add('is-flipped');
+          }, 120);
+          pickLabel.textContent = '다시 뽑아보기';
+        }, alreadyFlipped ? 260 : 20);
+      }
+
+      if (pickBtn) {
+        pickBtn.addEventListener('click', triggerPick);
+      }
+      if (heroBtn && pickerSection) {
+        heroBtn.addEventListener('click', () => {
+          pickerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(triggerPick, 280);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
